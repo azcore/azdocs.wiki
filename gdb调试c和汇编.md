@@ -13,7 +13,7 @@ $vim hello.c
     
 * 编译
 
-$gcc -o hello.o hello.c
+$gcc -g -o hello.o hello.c
 
 * 调试
 
@@ -50,8 +50,8 @@ End of assembler dump.<br>
 
  => 是当前即将执行的汇编指令
 
-* 打印 rbp的值。
-(gdb) print $rbp
+* 打印 rbp的值。(print 可以用 p代替)
+(gdb) print $rbp  
 
 * 执行到下一条命令
 (gdb) nexti
@@ -76,3 +76,11 @@ End of assembler dump.<br>
 然后，执行nexti 可以再次检查，ecx的值是不是变为了0x1。
 
 (gdb) print $ecx
+
+直观一点，直接使用符号，查看i的值知否为1
+
+(gdb) print i
+
+$9 = 1
+
+gdb用法参考http://www.linuxidc.com/Linux/2013-06/86044.htm
