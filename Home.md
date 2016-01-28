@@ -45,8 +45,34 @@ Dump of assembler code for function main:<br>
    0x0000000100000f8d <+29>:	mov    DWORD PTR [rbp-0x8],ecx<br>
    0x0000000100000f90 <+32>:	pop    rbp<br>
    0x0000000100000f91 <+33>:	ret<br>
----Type <return> to continue, or q <return> to quit---<br>
 End of assembler dump.<br>
 ```  
 
  => 是当前即将执行的汇编指令
+
+* 打印 rbp的值。
+(gdb) print $rbp
+
+* 执行到下一条命令
+(gdb) nexti
+* 遇到一个函数调用的时候（汇编指令是 call），进入函数？
+
+(gdb) stepi
+* 结束函数
+
+(gdb) finish
+
+* 指定指令上加断点:add    ecx,0x1<br>
+(gdb) break *0x0000000100000f87  或者 (gdb) break 7  设置断点，在源程序第7行处。
+
+* 直接运行到上述断点处
+
+(gdb) continue
+
+在此处，查看ecx寄存器的值。
+
+(gdb) print $ecx
+
+然后，执行nexti 可以再次检查，ecx的值是不是变为了0x1。
+
+(gdb) print $ecx
